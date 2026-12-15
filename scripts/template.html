@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian equity market · daily summary</title>
+<style>
+:root{
+--bg:#f3f4f6;--panel:#ffffff;--ink:#111827;--ink2:#4b5563;--ink3:#9ca3af;--line:#e5e7eb;--line2:#f1f2f4;--hover:#f9fafb;
+--up:#059669;--up2:#d1fae5;--dn:#dc2626;--dn2:#fee2e2;--acc:#2563eb;--acc2:#dbeafe;--amb:#b45309;--amb2:#fef3c7;--vio:#6d28d9;--vio2:#ede9fe;
+--top:#0f172a;--topink:#e2e8f0;
+}
+@media (prefers-color-scheme:dark){:root{
+--bg:#0b0f17;--panel:#121826;--ink:#e5e7eb;--ink2:#9ca3af;--ink3:#6b7280;--line:#1f2937;--line2:#18202f;--hover:#172033;
+--up:#34d399;--up2:#063d2c;--dn:#f87171;--dn2:#451a1a;--acc:#60a5fa;--acc2:#172554;--amb:#fbbf24;--amb2:#3b2a07;--vio:#a78bfa;--vio2:#2e1065;
+--top:#060912;--topink:#cbd5e1}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.top{background:var(--top);color:var(--topink);padding:12px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.top h1{margin:0;font-size:15px;font-weight:600;letter-spacing:.2px;color:#fff}
+.top .meta{font-size:12px;color:#94a3b8}
+.wrap{max-width:1440px;margin:0 auto;padding:16px 24px 48px}
+.strip{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.strip>div{padding:10px 12px;border-right:1px solid var(--line)}
+.strip>div:last-child{border-right:0}
+.strip .n{font-size:11px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip .v{font-size:16px;font-weight:600;margin-top:2px}
+.strip .c{font-size:12px;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px;margin-top:12px}
+.p{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px 16px;min-width:0}
+.ph{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.pt{font-size:13px;font-weight:600;margin:0}
+.ps{font-size:11.5px;color:var(--ink2);margin:2px 0 0}
+.sec{display:flex;align-items:center;gap:10px;margin:28px 0 0;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--ink2)}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.up{color:var(--up)}.dn{color:var(--dn)}.mut{color:var(--ink2)}.mut3{color:var(--ink3)}
+.big{font-size:30px;font-weight:600;line-height:1.1}
+.kv{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--line2);font-size:12.5px}
+.kv:last-child{border-bottom:0}
+.kv span:first-child{color:var(--ink2)}
+.kv b{font-weight:600}
+.seg{display:inline-flex;background:var(--bg);border-radius:6px;padding:2px}
+.seg button{border:0;background:transparent;color:var(--ink2);padding:4px 10px;font:inherit;font-size:11.5px;border-radius:4px;cursor:pointer}
+.seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{font-weight:500;color:var(--ink2);font-size:11px;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap;position:sticky;top:0;background:var(--panel)}
+th.s{cursor:pointer}th.s:hover{color:var(--ink)}
+td{padding:5px 8px;border-bottom:1px solid var(--line2);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr:hover td{background:var(--hover)}
+.tw{overflow:auto;max-height:620px}
+.pill{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px}
+.pE{background:var(--vio2);color:var(--vio)}.pS{background:var(--up2);color:var(--up)}.pF{background:var(--amb2);color:var(--amb)}.pW{background:var(--dn2);color:var(--dn)}.pV{background:var(--acc2);color:var(--acc)}
+.hb{position:relative;height:8px;background:var(--line2);border-radius:2px}
+.stk{display:flex;height:8px;border-radius:2px;overflow:hidden;background:var(--line2)}
+.rng{position:relative;height:4px;background:var(--line);border-radius:2px;width:90px;display:inline-block;vertical-align:middle}
+.rng i{position:absolute;top:-3px;width:10px;height:10px;border-radius:50%;margin-left:-5px;border:2px solid var(--panel)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;padding:2px 8px;border:1px solid var(--line);border-radius:999px;cursor:pointer;color:var(--ink2);background:var(--panel)}
+.chip.on{color:var(--ink);border-color:var(--ink3)}
+.chip i{width:8px;height:8px;border-radius:50%;display:inline-block}
+.tip{position:absolute;pointer-events:none;background:var(--top);color:#e5e7eb;font-size:11.5px;padding:6px 8px;border-radius:6px;white-space:nowrap;z-index:5;display:none}
+.tip b{font-weight:600}
+svg{display:block;overflow:visible}
+svg .ax{fill:var(--ink3);font-size:10.5px}
+svg .gl{stroke:var(--line2)}
+.rank{display:grid;grid-template-columns:120px 1fr 56px;align-items:center;gap:8px;font-size:12px;padding:2px 4px;border-radius:4px;cursor:pointer}
+.rank:hover{background:var(--hover)}
+.rank.on b{color:var(--ink)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.bcol h4{margin:0 0 6px;font-size:11.5px;font-weight:600;display:flex;justify-content:space-between}
+.bi{display:flex;justify-content:space-between;font-size:12px;padding:4px 6px;border-radius:4px;background:var(--bg);margin-bottom:4px}
+.foot{font-size:11px;color:var(--ink3);margin-top:24px;line-height:1.6}
+@media (max-width:1100px){.c3,.c4,.c5{grid-column:span 6}.c6,.c7,.c8{grid-column:span 12}.strip{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<div class="top"><div style="display:flex;align-items:center;gap:14px"><h1>Indian equity market · daily summary</h1><span id="tone"></span></div><div style="display:flex;align-items:center;gap:14px"><span class="meta" id="meta"></span><a href="https://github.com/JayKadam9/nse-market-dashboard/actions/workflows/daily.yml" target="_blank" rel="noopener" style="font-size:12px;color:#93c5fd;text-decoration:none;border:1px solid #334155;border-radius:6px;padding:3px 10px" title="Opens GitHub. Click 'Run workflow' to refresh now.">Run now ↗</a></div></div>
+<div class="wrap">
+<div class="strip" id="strip"></div>
+
+<div class="sec">Today</div>
+<div class="grid">
+ <div class="p c3"><div class="ph"><div><p class="pt">Market mood</p><p class="ps">Composite of 4 signals, 0 to 100</p></div></div><div id="mood"></div></div>
+ <div class="p c3"><div class="ph"><div><p class="pt">Market breadth</p><p class="ps">Stocks rising vs falling in each index</p></div></div><div id="breadth"></div></div>
+ <div class="p c3"><div class="ph"><div><p class="pt">Volatility and valuation</p><p class="ps">India VIX and Nifty 50 multiples</p></div></div><div id="volval"></div></div>
+ <div class="p c3"><div class="ph"><div><p class="pt">Leaders and laggards</p><p class="ps">Best and worst index in each group</p></div></div><div id="ll"></div></div>
+
+ <div class="p c7"><div class="ph"><div><p class="pt">Nifty 50 · last 12 months</p><p class="ps">With 50-day and 200-day moving averages</p></div><div class="chips" id="nlg"></div></div><div id="nchart" style="position:relative"></div></div>
+ <div class="p c5"><div class="ph"><div><p class="pt">Size and style</p><p class="ps">Market-cap segments and factor indices</p></div><div class="seg" data-k="ssP"><button data-v="d1" class="on">1D</button><button data-v="1M">1M</button><button data-v="1Y">1Y</button></div></div><div id="ss"></div></div>
+
+ <div class="p c12"><div class="ph"><div><p class="pt">Sector monitor</p><p class="ps">All NSE sector indices. Click a column to sort.</p></div></div><div class="tw" id="secmon"></div></div>
+
+ <div class="p c6"><div class="ph"><div><p class="pt">Top thematic indices today</p></div></div><div id="thTop"></div></div>
+ <div class="p c6"><div class="ph"><div><p class="pt">Bottom thematic indices today</p></div></div><div id="thBot"></div></div>
+</div>
+
+<div class="sec">Trend and evolution</div>
+<div class="grid">
+ <div class="p c8"><div class="ph"><div><p class="pt">Relative performance</p><p class="ps">Rebased to 100 at the start of the period. Dashed line is Nifty 50.</p></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><div class="seg" data-k="rpG"><button data-v="sectors" class="on">Sectors</button><button data-v="themes">Themes</button><button data-v="caps">Market cap</button><button data-v="style">Style</button></div>
+  <div class="seg" data-k="rpP"><button data-v="1M">1M</button><button data-v="3M">3M</button><button data-v="6M">6M</button><button data-v="1Y" class="on">1Y</button><button data-v="2Y">2Y</button><button data-v="3Y">3Y</button><button data-v="5Y">5Y</button></div></div></div>
+  <div id="rp" style="position:relative"></div></div>
+ <div class="p c4"><div class="ph"><div><p class="pt">Ranking for the period</p><p class="ps">Click to add or remove from the chart</p></div></div><div id="rank" style="max-height:420px;overflow:auto"></div></div>
+
+ <div class="p c6"><div class="ph"><div><p class="pt">Rotation map</p><p class="ps">Right of centre: beating Nifty 50. Above centre: lead is growing. Tails show 6 weeks. Hover a dot for detail.</p></div>
+  <div class="seg" data-k="rrG"><button data-v="sectors" class="on">Sectors</button><button data-v="themes">Themes</button><button data-v="style">Style</button></div></div><div id="rrg" style="position:relative"></div></div>
+ <div class="p c6"><div class="ph"><div><p class="pt">Trend status</p><p class="ps">Where each index sits in its cycle vs Nifty 50</p></div>
+  <div class="seg" data-k="bdG"><button data-v="sectors" class="on">Sectors</button><button data-v="themes">Themes</button><button data-v="style">Style</button></div></div><div class="board" id="board"></div></div>
+
+ <div class="p c12"><div class="ph"><div><p class="pt">Returns and risk</p><p class="ps">Up to 1Y: total return. 2Y to 5Y: annualised (CAGR). Vol is 1-year annualised. Click a column to sort.</p></div>
+  <div style="display:flex;gap:8px"><div class="seg" data-k="mxG"><button data-v="sectors" class="on">Sectors</button><button data-v="themes">Themes</button><button data-v="caps">Market cap</button><button data-v="style">Style</button></div>
+  <div class="seg" data-k="mxM"><button data-v="abs" class="on">Absolute</button><button data-v="rel">vs Nifty 50</button></div></div></div><div class="tw" id="mx"></div></div>
+
+ <div class="p c4"><div class="ph"><div><p class="pt">Sector participation</p><p class="ps">Share of sector indices above their moving average, 2 years</p></div></div><div id="g1" style="position:relative"></div></div>
+ <div class="p c4"><div class="ph"><div><p class="pt">Size cycle</p><p class="ps">Mid and small caps relative to Nifty 50, 5 years. Rising = smaller stocks leading.</p></div></div><div id="g2" style="position:relative"></div></div>
+ <div class="p c4"><div class="ph"><div><p class="pt">India VIX · 12 months</p><p class="ps">Higher = more fear. Dashed line is the 1-year average.</p></div></div><div id="g3" style="position:relative"></div></div>
+
+ <div class="p c12"><div class="ph"><div><p class="pt">Leadership by calendar year</p><p class="ps">Annual return and rank within the group. Shows how leadership rotates.</p></div>
+  <div class="seg" data-k="cyG"><button data-v="sectors" class="on">Sectors</button><button data-v="themes">Themes</button><button data-v="caps">Market cap</button><button data-v="style">Style</button></div></div><div class="tw" id="cy"></div></div>
+</div>
+<p class="foot">Source: NSE India public index data (closing values). Mood score = average of index move, Nifty 500 breadth, small-cap vs Nifty 50 move, and change in India VIX, each scaled 0 to 100.
+Rotation map is a simplified relative-rotation model: smoothed weekly ratio of index to Nifty 50 against its own 13-week average, and the 3-week change of that. Status: Emerging = turning up and above its 50-day average; Strong = ahead and still gaining; Fading = ahead but losing ground; Weak = behind and still losing ground; Watch = turning up but not confirmed. For information only, not investment advice.</p>
+</div>
+<div class="tip" id="tip"></div>
+<script>
+const D=/*DATA*/null;
+const S={ssP:"d1",rpG:"sectors",rpP:"1Y",rrG:"sectors",bdG:"sectors",mxG:"sectors",mxM:"abs",cyG:"sectors",mxSort:"1M",mxDir:-1,smSort:"d1",smDir:-1,sel:{}};
+const PAL=["#2563eb","#dc2626","#059669","#9333ea","#ea580c","#0891b2","#ca8a04","#db2777","#4f46e5","#65a30d"];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct=(v,d=1)=>v==null||isNaN(v)?"–":(v>0?"+":"")+(v*100).toFixed(d)+"%";
+const pp=(v,d=2)=>v==null?"–":(v>0?"+":"")+Number(v).toFixed(d)+"%";
+const nf=(v,d=2)=>v==null?"–":Number(v).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const cls=v=>v==null?"":v>=0?"up":"dn";
+const G=g=>D.rows.filter(r=>r.group===g);
+const byName=Object.fromEntries(D.rows.map(r=>[r.name,r]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function heat(v,sc){if(v==null)return"";const a=Math.min(Math.abs(v)/sc,1);const al=(0.08+a*0.5).toFixed(2);return `background:${v>=0?`rgba(5,150,105,${al})`:`rgba(220,38,38,${al})`}`}
+const tip=$("tip");
+function showTip(e,html){tip.innerHTML=html;tip.style.display="block";const x=e.pageX+14,y=e.pageY+14;tip.style.left=Math.min(x,window.scrollX+innerWidth-tip.offsetWidth-10)+"px";tip.style.top=y+"px"}
+function hideTip(){tip.style.display="none"}
+
+/* ---------- generic line chart ---------- */
+function lineChart(el,{dates,series,h=260,fmt=v=>nf(v,0),ref=null,band=null}){
+ const W=Math.max(el.clientWidth,300),P={l:46,r:12,t:8,b:22};
+ const all=series.flatMap(s=>s.v.filter(v=>v!=null));if(!all.length){el.innerHTML='<p class="mut">No data</p>';return}
+ let mn=Math.min(...all),mx=Math.max(...all);if(ref!=null){mn=Math.min(mn,ref);mx=Math.max(mx,ref)}
+ const pad=(mx-mn)*.06||1;mn-=pad;mx+=pad;
+ const n=dates.length,X=i=>P.l+i/(n-1)*(W-P.l-P.r),Y=v=>P.t+(1-(v-mn)/(mx-mn))*(h-P.t-P.b);
+ let s=`<svg width="${W}" height="${h}">`;
+ for(let k=0;k<=4;k++){const v=mn+(mx-mn)*k/4,y=Y(v);s+=`<line class="gl" x1="${P.l}" x2="${W-P.r}" y1="${y}" y2="${y}"/><text class="ax" x="${P.l-6}" y="${y+3}" text-anchor="end">${fmt(v)}</text>`}
+ const tk=Math.min(6,n);for(let k=0;k<tk;k++){const i=Math.round(k*(n-1)/(tk-1||1));const d=new Date(dates[i]);
+  s+=`<text class="ax" x="${X(i)}" y="${h-6}" text-anchor="${k==0?"start":k==tk-1?"end":"middle"}">${d.toLocaleDateString("en-GB",{month:"short",year:"2-digit"})}</text>`}
+ if(band)band.forEach(b=>s+=`<rect x="${P.l}" width="${W-P.l-P.r}" y="${Y(b[1])}" height="${Y(b[0])-Y(b[1])}" fill="${b[2]}" opacity=".08"/>`);
+ if(ref!=null)s+=`<line x1="${P.l}" x2="${W-P.r}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="${css("--ink3")}" stroke-dasharray="3 3"/>`;
+ series.forEach(sr=>{let d="",pen=false;sr.v.forEach((v,i)=>{if(v==null){pen=false;return}d+=(pen?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1);pen=true});
+  s+=`<path d="${d}" fill="none" stroke="${sr.c}" stroke-width="${sr.w||1.6}" ${sr.dash?'stroke-dasharray="4 3"':""} stroke-linejoin="round"/>`;
+  if(sr.label){const li=sr.v.length-1;if(sr.v[li]!=null)s+=`<circle cx="${X(li)}" cy="${Y(sr.v[li])}" r="2.5" fill="${sr.c}"/>`}});
+ s+=`<line id="xh" y1="${P.t}" y2="${h-P.b}" stroke="${css("--ink3")}" opacity="0"/><rect x="${P.l}" y="0" width="${W-P.l-P.r}" height="${h}" fill="transparent" class="ov"/></svg>`;
+ el.innerHTML=s;const ov=el.querySelector(".ov"),xh=el.querySelector("#xh");
+ ov.onmousemove=e=>{const r=ov.getBoundingClientRect(),i=Math.max(0,Math.min(n-1,Math.round((e.clientX-r.left)/r.width*(n-1))));
+  xh.setAttribute("x1",X(i));xh.setAttribute("x2",X(i));xh.setAttribute("opacity",".6");
+  const rows=series.map(sr=>[sr,sr.v[i]]).filter(x=>x[1]!=null).sort((a,b)=>b[1]-a[1]);
+  showTip(e,`<b>${new Date(dates[i]).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})}</b><br>`+rows.map(([sr,v])=>`<span style="color:${sr.c}">●</span> ${esc(sr.n)} <b>${fmt(v)}</b>`).join("<br>"))};
+ ov.onmouseleave=()=>{xh.setAttribute("opacity","0");hideTip()}}
+
+/* ---------- header and strip ---------- */
+const sm=D.summary;
+const toneC={"Risk-on":"pS","Risk-off":"pW","Mixed":"pV"}[sm.tone];
+$("tone").innerHTML=`<span class="pill ${toneC}">${sm.tone}</span>`;
+$("meta").textContent=`Close of ${D.asOf} · updated ${D.generated} · NSE data`;
+$("strip").innerHTML=D.strip.map(s=>{const good=s.invert?s.pct<0:s.pct>=0;return `<div><div class="n">${esc(s.name)}</div><div class="v">${nf(s.last)}</div><div class="c ${good?"up":"dn"}">${s.chg>0?"+":""}${nf(s.chg)} (${pp(s.pct)})</div></div>`}).join("");
+
+/* ---------- mood ---------- */
+(function(){const v=sm.mood,ang=Math.PI*(1-v/100),cx=90,cy=82,R=66;
+ const arc=(a0,a1,c)=>{const p=a=>[cx+R*Math.cos(Math.PI*(1-a/100)),cy-R*Math.sin(Math.PI*(1-a/100))];const[a,b]=[p(a0),p(a1)];return `<path d="M${a[0]},${a[1]} A${R},${R} 0 0 1 ${b[0]},${b[1]}" stroke="${c}" stroke-width="10" fill="none"/>`};
+ let g=`<svg width="180" height="96" style="margin:0 auto">${arc(0,39.5,css("--dn"))}${arc(40.5,59.5,css("--amb"))}${arc(60.5,100,css("--up"))}
+ <line x1="${cx}" y1="${cy}" x2="${cx+(R-16)*Math.cos(ang)}" y2="${cy-(R-16)*Math.sin(ang)}" stroke="${css("--ink")}" stroke-width="2.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="4" fill="${css("--ink")}"/></svg>`;
+ g+=`<div style="text-align:center;margin:-4px 0 10px"><span class="big">${v}</span> <span class="mut">/ 100 · ${sm.tone}</span></div>`;
+ g+=Object.entries(sm.parts).map(([k,x])=>`<div style="display:grid;grid-template-columns:100px 1fr 28px;gap:8px;align-items:center;font-size:12px;margin-bottom:5px"><span class="mut">${k}</span><div class="hb"><div style="position:absolute;left:0;top:0;bottom:0;width:${x}%;border-radius:2px;background:${x>=60?css("--up"):x<=40?css("--dn"):css("--amb")}"></div></div><span style="text-align:right">${x}</span></div>`).join("");
+ $("mood").innerHTML=g})();
+
+/* ---------- breadth ---------- */
+$("breadth").innerHTML=D.breadth.map(b=>{const t=b.adv+b.dec+b.unch,r=(b.adv/Math.max(b.dec,1)).toFixed(2);
+ return `<div style="margin-bottom:9px"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px"><span>${esc(b.name)}</span><span class="mut"><span class="up">${b.adv}</span> / <span class="dn">${b.dec}</span> · A/D ${r}</span></div>
+ <div class="stk"><div style="width:${b.adv/t*100}%;background:var(--up)"></div><div style="width:${b.unch/t*100}%;background:var(--ink3)"></div><div style="width:${b.dec/t*100}%;background:var(--dn)"></div></div></div>`}).join("")+
+ `<div class="kv"><span>Sector indices up</span><b>${sm.secUp} of ${sm.secN}</b></div><div class="kv"><span>Thematic indices up</span><b>${sm.thmUp} of ${sm.thmN}</b></div>
+ <div class="kv"><span>Sectors above 200-day avg</span><b>${Math.round(sm.pct200)}%</b></div><div class="kv"><span>Sectors above 50-day avg</span><b>${Math.round(sm.pct50)}%</b></div>`;
+
+/* ---------- vol and valuation ---------- */
+(function(){const R=D.regime,vx=D.strip.find(s=>s.invert)||{};const p=R.vixPct1y*100;
+ $("volval").innerHTML=`<div style="display:flex;align-items:baseline;gap:10px"><span class="big">${nf(vx.last)}</span><span class="${vx.pct<=0?"up":"dn"}">${pp(vx.pct)}</span></div>
+ <div class="mut" style="font-size:12px;margin:2px 0 6px">India VIX · higher than ${Math.round(p)}% of days in the last year</div>
+ <div class="hb" style="margin-bottom:4px"><div style="position:absolute;inset:0;border-radius:2px;background:linear-gradient(90deg,var(--up2),var(--amb2),var(--dn2))"></div><div style="position:absolute;top:-3px;left:calc(${p}% - 1px);width:3px;height:14px;background:var(--ink);border-radius:1px"></div></div>
+ <div style="display:flex;justify-content:space-between;font-size:10.5px" class="mut3"><span>Calm</span><span>1-year range</span><span>Fearful</span></div>
+ <div style="margin-top:10px"><div class="kv"><span>VIX 1-year average</span><b>${nf(R.vixAvg1y)}</b></div><div class="kv"><span>VIX 5-year percentile</span><b>${Math.round(R.vixPct5y*100)}%</b></div>
+ <div class="kv"><span>Nifty 50 P/E</span><b>${nf(sm.niftyPE)}</b></div><div class="kv"><span>Nifty 50 P/B</span><b>${nf(sm.niftyPB)}</b></div><div class="kv"><span>Nifty 50 dividend yield</span><b>${nf(sm.niftyDY)}%</b></div></div>`})();
+
+/* ---------- leaders/laggards ---------- */
+(function(){const lab={sectors:"Sector",themes:"Theme",style:"Style factor",caps:"Market cap"};let h="";
+ ["sectors","themes","style","caps"].forEach(g=>{const r=G(g).filter(x=>x.d1!=null).sort((a,b)=>b.d1-a.d1);if(!r.length)return;const b=r[0],w=r[r.length-1];
+  h+=`<div style="margin-bottom:10px"><div class="mut3" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;margin-bottom:3px">${lab[g]}</div>
+  <div class="kv"><span style="color:var(--ink)">▲ ${esc(b.short)}</span><b class="up">${pct(b.d1,2)}</b></div><div class="kv"><span style="color:var(--ink)">▼ ${esc(w.short)}</span><b class="dn">${pct(w.d1,2)}</b></div></div>`});
+ $("ll").innerHTML=h})();
+
+/* ---------- nifty chart ---------- */
+function niftyChart(){const N=D.regime.nifty;lineChart($("nchart"),{dates:D.dDates,h:250,
+ series:[{n:"Nifty 50",v:N.close,c:css("--acc"),w:2},{n:"50-day avg",v:N.dma50,c:"#ea580c",w:1.2},{n:"200-day avg",v:N.dma200,c:"#9333ea",w:1.2,dash:1}]});
+ $("nlg").innerHTML=[["Nifty 50",css("--acc")],["50-day",  "#ea580c"],["200-day","#9333ea"]].map(([n,c])=>`<span class="chip on"><i style="background:${c}"></i>${n}</span>`).join("")}
+
+/* ---------- size & style ---------- */
+function ss(){const k=S.ssP,f=r=>k==="d1"?r.d1:r[k];
+ const blocks=[["Market cap",G("caps")],["Style factors",G("style").sort((a,b)=>(f(b)??-9)-(f(a)??-9))]];
+ const mx=Math.max(...blocks.flatMap(b=>b[1].map(r=>Math.abs(f(r)||0))),.001);
+ $("ss").innerHTML=blocks.map(([t,rs])=>`<div class="mut3" style="font-size:10.5px;text-transform:uppercase;letter-spacing:.6px;margin:6px 0 4px">${t}</div>`+rs.map(r=>{const v=f(r),w=Math.abs(v||0)/mx*50;
+  return `<div style="display:grid;grid-template-columns:150px 1fr 60px;gap:8px;align-items:center;font-size:12px;padding:2px 0"><span style="overflow:hidden;text-overflow:ellipsis">${esc(r.short)}</span>
+  <div class="hb"><div style="position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--ink3)"></div><div style="position:absolute;top:0;bottom:0;${v>=0?"left:50%":`left:${50-w}%`};width:${w}%;background:var(${v>=0?"--up":"--dn"});border-radius:2px"></div></div>
+  <span class="${cls(v)}" style="text-align:right">${pct(v,2)}</span></div>`}).join("")).join("")}
+
+/* ---------- sector monitor ---------- */
+const PILL={Emerging:"pE",Strong:"pS",Fading:"pF",Weak:"pW",Watch:"pV"};
+function secmon(){const rs=G("sectors");const k=S.smSort,dir=S.smDir;
+ const val=r=>({name:r.short,d1:r.d1,last:r.last,brd:r.adv!=null?r.adv/Math.max(r.adv+r.dec,1):null,rng:r.hi52&&r.lo52?(r.last-r.lo52)/(r.hi52-r.lo52):null,vs200:r.vs200,rsi:r.rsi,pe:r.pe,pb:r.pb,"1M":r["1M"],"3M":r["3M"],ytd:r.ytd,"1Y":r["1Y"],status:r.status}[k]);
+ rs.sort((a,b)=>{const x=val(a),y=val(b);if(typeof x==="string"||typeof y==="string")return String(x).localeCompare(String(y))*-dir;return((y??-1e9)-(x??-1e9))*-dir});
+ const mx=Math.max(...rs.map(r=>Math.abs(r.d1||0)),.001);
+ const H=[["name","Sector"],["last","Last"],["d1","Today"],["brd","Advancers"],["rng","52-week range"],["vs200","vs 200d"],["rsi","RSI 14"],["pe","P/E"],["pb","P/B"],["1M","1M"],["3M","3M"],["ytd","YTD"],["1Y","1Y"],["status","Trend"]];
+ let h=`<table><tr>${H.map(([k2,l])=>`<th class="s" data-k="${k2}">${l}${S.smSort===k2?(dir<0?" ↓":" ↑"):""}</th>`).join("")}</tr>`;
+ h+=rs.map(r=>{const w=Math.abs(r.d1||0)/mx*45,t=(r.adv||0)+(r.dec||0)+(r.unch||0),rp=r.hi52&&r.lo52?Math.max(0,Math.min(1,(r.last-r.lo52)/(r.hi52-r.lo52))):null;
+  return `<tr><td><b style="font-weight:500">${esc(r.short)}</b></td><td>${nf(r.last)}</td>
+  <td><div style="display:flex;align-items:center;gap:8px;justify-content:flex-end"><div class="hb" style="width:90px"><div style="position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--ink3)"></div><div style="position:absolute;top:0;bottom:0;${r.d1>=0?"left:50%":`left:${50-w}%`};width:${w}%;background:var(${r.d1>=0?"--up":"--dn"})"></div></div><span class="${cls(r.d1)}" style="width:54px">${pct(r.d1,2)}</span></div></td>
+  <td>${t?`<div style="display:flex;align-items:center;gap:6px;justify-content:flex-end"><div class="stk" style="width:70px"><div style="width:${r.adv/t*100}%;background:var(--up)"></div><div style="width:${r.unch/t*100}%;background:var(--ink3)"></div><div style="width:${r.dec/t*100}%;background:var(--dn)"></div></div><span class="mut" style="width:42px">${r.adv}/${r.dec}</span></div>`:"–"}</td>
+  <td>${rp==null?"–":`<span class="mut3" style="font-size:10.5px">${nf(r.lo52,0)}</span> <span class="rng"><i style="left:${rp*100}%;background:${rp>.8?css("--up"):rp<.2?css("--dn"):css("--acc")}"></i></span> <span class="mut3" style="font-size:10.5px">${nf(r.hi52,0)}</span>`}</td>
+  <td class="${cls(r.vs200)}">${pct(r.vs200)}</td><td style="${r.rsi>70?"color:var(--amb)":r.rsi<30?"color:var(--acc)":""}">${r.rsi.toFixed(0)}</td><td>${nf(r.pe,1)}</td><td>${nf(r.pb,1)}</td>
+  ${["1M","3M","ytd","1Y"].map(k2=>`<td style="${heat(r[k2],{"1M":.08,"3M":.15,ytd:.3,"1Y":.3}[k2])}">${pct(r[k2])}</td>`).join("")}
+  <td>${r.status?`<span class="pill ${PILL[r.status]}" title="${esc(r.why)}">${r.status}</span>`:""}</td></tr>`}).join("");
+ $("secmon").innerHTML=h+"</table>";
+ $("secmon").querySelectorAll("th.s").forEach(t=>t.onclick=()=>{const k2=t.dataset.k;S.smDir=S.smSort===k2?-S.smDir:-1;S.smSort=k2;secmon()})}
+
+/* ---------- themes today ---------- */
+function themes(){const r=G("themes").filter(x=>x.d1!=null).sort((a,b)=>b.d1-a.d1);const mx=Math.max(...r.map(x=>Math.abs(x.d1)),.001);
+ const row=x=>`<div style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 60px 64px;gap:10px;align-items:center;font-size:12px;padding:4px 0;border-bottom:1px solid var(--line2)">
+  <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(x.short)}</span><div class="hb"><div style="position:absolute;top:0;bottom:0;left:0;width:${Math.abs(x.d1)/mx*100}%;background:var(${x.d1>=0?"--up":"--dn"});border-radius:2px"></div></div>
+  <span class="${cls(x.d1)}" style="text-align:right">${pct(x.d1,2)}</span><span class="mut" style="text-align:right" title="1-month return">1M ${pct(x["1M"])}</span></div>`;
+ $("thTop").innerHTML=r.slice(0,10).map(row).join("");$("thBot").innerHTML=r.slice(-10).reverse().map(row).join("")}
+
+/* ---------- relative performance ---------- */
+const PER={"1M":["d",21],"3M":["d",63],"6M":["d",126],"1Y":["d",9999],"2Y":["w",105],"3Y":["w",157],"5Y":["w",9999]};
+function perRet(r,p){const[k,n]=PER[p],a=r[k],s=Math.max(0,a.length-n-1);const st=a.slice(s).find(v=>v!=null),en=a[a.length-1];return st&&en?en/st-1:null}
+function rp(){const g=S.rpG,p=S.rpP,[k,n]=PER[p];const rs=G(g).filter(r=>perRet(r,p)!=null).sort((a,b)=>perRet(b,p)-perRet(a,p));
+ const key=g+p;if(!S.sel[key]){const pick=rs.length<=8?rs:[...rs.slice(0,3),...rs.slice(-3)];S.sel[key]=new Set(pick.map(r=>r.name))}
+ const sel=S.sel[key];const dates=(k==="d"?D.dDates:D.wDates);const s0=Math.max(0,dates.length-n-1);
+ const reb=a=>{const x=a.slice(s0);const b=x.find(v=>v!=null);return x.map(v=>v==null||!b?null:v/b*100)};
+ const chosen=rs.filter(r=>sel.has(r.name));const col={};chosen.forEach((r,i)=>col[r.name]=PAL[i%PAL.length]);
+ const series=chosen.map(r=>({n:r.short,v:reb(r[k]),c:col[r.name],label:1}));
+ if(byName["NIFTY 50"]&&g!=="caps")series.push({n:"Nifty 50",v:reb(byName["NIFTY 50"][k]),c:css("--ink2"),dash:1,w:1.4});
+ lineChart($("rp"),{dates:dates.slice(s0),series,h:380,fmt:v=>v.toFixed(0),ref:100});
+ const nb=byName["NIFTY 50"]?perRet(byName["NIFTY 50"],p):null;const mx=Math.max(...rs.map(r=>Math.abs(perRet(r,p))),.001);
+ $("rank").innerHTML=(nb!=null?`<div class="mut" style="font-size:11.5px;margin-bottom:6px">Nifty 50 over ${p}: <b class="${cls(nb)}">${pct(nb)}</b></div>`:"")+rs.map((r,i)=>{const v=perRet(r,p),w=Math.abs(v)/mx*100,on=sel.has(r.name);
+  return `<div class="rank${on?" on":""}" data-n="${esc(r.name)}"><span style="display:flex;gap:6px;align-items:center;overflow:hidden"><i style="width:8px;height:8px;border-radius:50%;flex:none;background:${on?col[r.name]:"var(--line)"}"></i><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${on?"":"color:var(--ink2)"}">${i+1}. ${esc(r.short)}</span></span>
+  <div class="hb"><div style="position:absolute;top:0;bottom:0;left:0;width:${w}%;background:var(${v>=0?"--up":"--dn"});opacity:${on?1:.45};border-radius:2px"></div></div><b class="${cls(v)}" style="text-align:right;font-weight:500">${pct(v)}</b></div>`}).join("");
+ $("rank").querySelectorAll(".rank").forEach(el=>el.onclick=()=>{const nm=el.dataset.n;sel.has(nm)?sel.delete(nm):sel.add(nm);rp()})}
+
+/* ---------- rotation map ---------- */
+const QC={Leading:"--up",Weakening:"--amb",Lagging:"--dn",Improving:"--vio"};
+function rrg(){const el=$("rrg"),rs=G(S.rrG).filter(r=>r.tail&&r.tail.length);const W=Math.max(el.clientWidth,300),H=420,P=30;
+ const xs=rs.flatMap(r=>r.tail.map(t=>t[0])),ys=rs.flatMap(r=>r.tail.map(t=>t[1]));
+ const q90=a=>{const s=a.map(v=>Math.abs(v-100)).sort((p,q)=>p-q);return s[Math.floor(s.length*.92)]||1};
+ const dx=Math.max(q90(xs),.5)*1.25,dy=Math.max(q90(ys),.5)*1.25,cl=(v,d)=>Math.max(100-d*.97,Math.min(100+d*.97,v));
+ const X=x=>P+(cl(x,dx)-100+dx)/(2*dx)*(W-2*P),Y=y=>H-P-(cl(y,dy)-100+dy)/(2*dy)*(H-2*P);
+ let s=`<svg width="${W}" height="${H}">`;
+ [["Improving",P,P,"--vio2","start",P+8,P+16],["Leading",W/2,P,"--up2","end",W-P-8,P+16],["Lagging",P,H/2,"--dn2","start",P+8,H-P-8],["Weakening",W/2,H/2,"--amb2","end",W-P-8,H-P-8]]
+  .forEach(([n,x,y,c,a,tx,ty])=>s+=`<rect x="${x}" y="${y}" width="${W/2-P}" height="${H/2-P}" fill="var(${c})" opacity=".55"/><text x="${tx}" y="${ty}" text-anchor="${a}" style="fill:var(${QC[n]});font-size:11px;font-weight:600;letter-spacing:.5px">${n.toUpperCase()}</text>`);
+ s+=`<line x1="${W/2}" x2="${W/2}" y1="${P}" y2="${H-P}" stroke="var(--ink3)" stroke-width=".8"/><line x1="${P}" x2="${W-P}" y1="${H/2}" y2="${H/2}" stroke="var(--ink3)" stroke-width=".8"/>`;
+ s+=`<text class="ax" x="${W-P}" y="${H-10}" text-anchor="end">Relative strength vs Nifty 50 →</text><text class="ax" x="${P}" y="${P-10}">↑ Relative momentum</text>`;
+ rs.forEach(r=>{const c=`var(${QC[r.quad]})`,pts=r.tail.map(t=>[X(t[0]),Y(t[1])]);
+  s+=`<polyline points="${pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${c}" stroke-width="1.3" opacity=".5"/>`;
+  pts.slice(0,-1).forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="1.6" fill="${c}" opacity=".5"/>`);
+  const[lx,ly]=pts[pts.length-1];
+  s+=`<circle cx="${lx}" cy="${ly}" r="5" fill="${c}" stroke="var(--panel)" stroke-width="1.5" class="rd" data-n="${esc(r.name)}"/><text x="${lx+8}" y="${ly+4}" style="fill:var(--ink);font-size:11px">${esc(r.short)}</text>`});
+ el.innerHTML=s+"</svg>";
+ el.querySelectorAll(".rd").forEach(c=>{const r=byName[c.dataset.n];c.onmousemove=e=>showTip(e,`<b>${esc(r.short)}</b> · ${r.quad}<br>${r.weeksInQuad} week(s) in this quadrant<br>1M vs Nifty ${pct(r.rel["1M"])} · 3M vs Nifty ${pct(r.rel["3M"])}`);c.onmouseleave=hideTip})}
+
+/* ---------- trend board ---------- */
+function board(){const rs=G(S.bdG);const cols=[["Emerging","pE","Turning up"],["Strong","pS","Leading"],["Fading","pF","Losing lead"],["Weak","pW","Lagging"]];
+ $("board").innerHTML=cols.map(([st,pc,sub])=>{let l=rs.filter(r=>r.status===st||(st==="Emerging"&&r.status==="Watch")).sort((a,b)=>(a.status==="Watch")-(b.status==="Watch")||(b.rel["1M"]??0)-(a.rel["1M"]??0));
+  return `<div class="bcol"><h4><span class="pill ${pc}">${st}</span><span class="mut3" style="font-weight:400">${l.filter(r=>r.status===st).length}</span></h4><div class="mut3" style="font-size:10.5px;margin:-2px 0 6px">${sub} · 1M vs Nifty</div>`+
+  (l.map(r=>`<div class="bi" title="${esc(r.why)}"${r.status==="Watch"?' style="opacity:.7"':""}><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.short)}${r.status==="Watch"?' <span class="mut3">(watch)</span>':""}</span><b class="${cls(r.rel["1M"])}" style="font-weight:500">${pct(r.rel["1M"])}</b></div>`).join("")||'<div class="mut3" style="font-size:12px">None</div>')+"</div>"}).join("")}
+
+/* ---------- returns & risk matrix ---------- */
+function mx(){const rs=G(S.mxG),rel=S.mxM==="rel";const v=(r,k)=>["vol1y","ret_vol","maxdd","dd","rsi"].includes(k)?r[k]:rel?r.rel[k]:r[k];
+ const H=[["d1","1D",.02],["1W","1W",.04],["1M","1M",.08],["3M","3M",.15],["6M","6M",.2],["ytd","YTD",.3],["1Y","1Y",.3],["2Y","2Y",.25],["3Y","3Y",.25],["4Y","4Y",.25],["5Y","5Y",.25]];
+ const R=[["vol1y","Vol"],["ret_vol","Return / vol"],["dd","From peak"],["maxdd","Max drawdown"]];
+ const k=S.mxSort,dir=S.mxDir;rs.sort((a,b)=>k==="name"?a.short.localeCompare(b.short)*-dir:((v(b,k)??-1e9)-(v(a,k)??-1e9))*-dir);
+ let h=`<table><tr><th class="s" data-k="name">Index</th>${H.map(([k2,l])=>`<th class="s" data-k="${k2}">${l}${k===k2?(dir<0?" ↓":" ↑"):""}</th>`).join("")}<th style="border-left:1px solid var(--line)"></th>${R.map(([k2,l])=>`<th class="s" data-k="${k2}">${l}${k===k2?(dir<0?" ↓":" ↑"):""}</th>`).join("")}<th>Data from</th></tr>`;
+ h+=rs.map(r=>`<tr><td>${esc(r.short)}</td>${H.map(([k2,,sc])=>{const x=v(r,k2);return `<td style="${heat(x,sc)}">${pct(x)}</td>`}).join("")}<td style="border-left:1px solid var(--line)"></td>
+ <td>${pct(r.vol1y,0).replace("+","")}</td><td class="${cls(r.ret_vol)}">${r.ret_vol==null?"–":r.ret_vol.toFixed(2)}</td><td class="${r.dd>-.05?"up":r.dd<-.2?"dn":""}">${pct(r.dd)}</td><td class="dn">${pct(r.maxdd)}</td><td class="mut3">${r.since.slice(0,7)}</td></tr>`).join("");
+ $("mx").innerHTML=h+"</table>";$("mx").querySelectorAll("th.s").forEach(t=>t.onclick=()=>{const k2=t.dataset.k;S.mxDir=S.mxSort===k2?-S.mxDir:-1;S.mxSort=k2;mx()})}
+
+/* ---------- regime charts ---------- */
+function regime(){const R=D.regime;
+ lineChart($("g1"),{dates:R.breadth.dates,h:200,fmt:v=>v.toFixed(0)+"%",ref:50,series:[{n:"Above 200-day",v:R.breadth.p200,c:css("--acc"),w:1.6},{n:"Above 50-day",v:R.breadth.p50,c:"#ea580c",w:1}]});
+ const sz=Object.entries(R.size);lineChart($("g2"),{dates:D.wDates,h:200,fmt:v=>v.toFixed(0),ref:100,series:sz.map(([n,v],i)=>({n,v,c:i?"#0891b2":"#9333ea",w:1.6}))});
+ lineChart($("g3"),{dates:D.dDates,h:200,fmt:v=>v.toFixed(0),ref:R.vixAvg1y,series:[{n:"India VIX",v:R.vix,c:css("--dn"),w:1.4}]})}
+
+/* ---------- calendar year ---------- */
+function cy(){const rs=G(S.cyG);const yrs=[...new Set(rs.flatMap(r=>Object.keys(r.cy)))].sort();const rk={};
+ yrs.forEach(y=>rs.filter(r=>r.cy[y]!=null).sort((a,b)=>b.cy[y]-a.cy[y]).forEach((r,i)=>rk[r.name+y]=i+1));
+ const last=yrs[yrs.length-1];rs.sort((a,b)=>(b.cy[last]??-9)-(a.cy[last]??-9));const nb=byName["NIFTY 50"];
+ let h=`<table><tr><th>Index</th>${yrs.map(y=>`<th>${y}${y==last?" YTD":""}</th>`).join("")}</tr>`;
+ if(nb&&S.cyG!=="caps")h+=`<tr><td class="mut">Nifty 50 (benchmark)</td>${yrs.map(y=>`<td class="mut">${pct(nb.cy[y])}</td>`).join("")}</tr>`;
+ h+=rs.map(r=>`<tr><td>${esc(r.short)}</td>${yrs.map(y=>{const x=r.cy[y];return `<td style="${heat(x,.4)}">${x==null?"–":`${pct(x)} <span class="mut3" style="font-size:10.5px">#${rk[r.name+y]}</span>`}</td>`}).join("")}</tr>`).join("");
+ $("cy").innerHTML=h+"</table>"}
+
+const RENDER={ssP:ss,rpG:rp,rpP:rp,rrG:rrg,bdG:board,mxG:mx,mxM:mx,cyG:cy};
+document.querySelectorAll(".seg").forEach(sg=>sg.querySelectorAll("button").forEach(b=>b.onclick=()=>{sg.querySelectorAll("button").forEach(x=>x.classList.remove("on"));b.classList.add("on");S[sg.dataset.k]=b.dataset.v;RENDER[sg.dataset.k]()}));
+function all(){niftyChart();ss();secmon();themes();rp();rrg();board();mx();regime();cy()}
+all();let rt;addEventListener("resize",()=>{clearTimeout(rt);rt=setTimeout(()=>{niftyChart();rp();rrg();regime()},150)});
+</script>
+</body>
+</html>

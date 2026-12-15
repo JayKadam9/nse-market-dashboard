@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Mac fallback schedule: runs mac_update.sh at 16:25 Mon-Fri (Mac must be awake).
+     Install:   cp scripts/local.nse-market-dashboard.plist ~/Library/LaunchAgents/ && launchctl load ~/Library/LaunchAgents/local.nse-market-dashboard.plist
+     Uninstall: launchctl unload ~/Library/LaunchAgents/local.nse-market-dashboard.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>local.nse-market-dashboard</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>REPO_PATH/scripts/mac_update.sh</string></array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Weekday</key><integer>1</integer><key>Hour</key><integer>16</integer><key>Minute</key><integer>25</integer></dict>
+    <dict><key>Weekday</key><integer>2</integer><key>Hour</key><integer>16</integer><key>Minute</key><integer>25</integer></dict>
+    <dict><key>Weekday</key><integer>3</integer><key>Hour</key><integer>16</integer><key>Minute</key><integer>25</integer></dict>
+    <dict><key>Weekday</key><integer>4</integer><key>Hour</key><integer>16</integer><key>Minute</key><integer>25</integer></dict>
+    <dict><key>Weekday</key><integer>5</integer><key>Hour</key><integer>16</integer><key>Minute</key><integer>25</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>REPO_PATH/data/local_run.log</string>
+  <key>StandardErrorPath</key><string>REPO_PATH/data/local_run.log</string>
+</dict>
+</plist>
