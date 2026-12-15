@@ -7,6 +7,7 @@ import sys
 import json
 import datetime as dt
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -296,7 +297,7 @@ def main(live=False):
         "pct200": regime["breadth"]["p200"][-1], "pct50": regime["breadth"]["p50"][-1],
     }
 
-    out = {"asOf": end.strftime("%a %d %b %Y"), "generated": dt.datetime.now().strftime("%d %b %Y, %H:%M"),
+    out = {"asOf": end.strftime("%a %d %b %Y"), "generated": dt.datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %b %Y, %H:%M IST"),
            "summary": summary, "strip": strip, "breadth": breadth, "regime": regime,
            "wDates": [d.strftime("%Y-%m-%d") for d in wk_idx], "dDates": [d.strftime("%Y-%m-%d") for d in d_idx],
            "rows": list(rows.values())}
